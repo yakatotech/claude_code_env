@@ -1,12 +1,14 @@
 ---
 name: report
-description: ビジネス報告書を作成。週報、月報、プロジェクト報告書の作成時に使用
+description: Create business reports. Use for weekly reports, monthly reports, and project reports
 user-invocable: true
 ---
 
-# 報告書作成
+# Business Report
 
-## 構成
+Create a report with the following structure:
+
+## Structure
 1. 概要（エグゼクティブサマリー）
 2. 進捗状況
 3. 課題と対応策

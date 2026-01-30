@@ -1,19 +1,21 @@
 ---
 name: meeting-followup
-description: 会議メモから議事録とフォローアップメールを一括作成。会議後の処理を一度に実行
+description: Create meeting minutes and follow-up email from meeting notes in one workflow. Execute all post-meeting tasks at once
 user-invocable: true
 ---
 
-# 会議フォローアップ（統合ワークフロー）
+# Meeting Follow-up (Integrated Workflow)
 
-## 処理フロー
-1. **議事録作成**: 会議メモを整形して議事録を作成
-2. **Word出力**: 議事録をWord文書として保存
-3. **共有メール作成**: 参加者への議事録共有メール下書きを作成
+This is an integrated workflow that handles all post-meeting tasks in a single execution.
 
-## 出力
-- `documents/議事録_[日付].docx` - Word形式の議事録
-- 画面上にメール下書きを表示（コピー用）
+## Processing Flow
+1. **Create Minutes**: Format meeting notes into proper minutes
+2. **Word Output**: Save minutes as Word document
+3. **Draft Sharing Email**: Create email draft for sharing minutes with attendees
 
-## 使い方
+## Output
+- `documents/議事録_[date].docx` - Meeting minutes in Word format
+- Display email draft on screen (for copying)
+
+## Usage
 「今日の会議メモ：〇〇について議論...」と入力するだけ

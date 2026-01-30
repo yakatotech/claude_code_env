@@ -1,22 +1,24 @@
 ---
 name: analysis-report
-description: データを分析して報告書を自動作成。データファイルから分析→報告書→Word/Excel出力まで一気に実行
+description: Analyze data and create reports automatically. Execute analysis, report creation, and Word/Excel output in one workflow
 user-invocable: true
 ---
 
-# データ分析レポート作成（統合ワークフロー）
+# Data Analysis Report (Integrated Workflow)
 
-## 処理フロー
-1. **データ読み込み**: 指定されたCSV/Excelを読み込む
-2. **分析実行**: 基本統計、傾向分析、集計
-3. **報告書作成**: 分析結果を報告書形式にまとめる
-4. **ファイル出力**: Word(.docx)またはExcel(.xlsx)で出力
+This is an integrated workflow that performs data analysis through report generation in a single execution.
 
-## 出力形式
-ユーザーの指定がなければ以下の両方を作成：
-- `output/[ファイル名]_分析レポート.docx` - Word形式の報告書
-- `output/[ファイル名]_分析データ.xlsx` - 詳細データ付きExcel
+## Processing Flow
+1. **Load Data**: Read the specified CSV/Excel file
+2. **Run Analysis**: Basic statistics, trend analysis, aggregation
+3. **Create Report**: Compile analysis results into report format
+4. **File Output**: Export as Word (.docx) or Excel (.xlsx)
 
-## 使い方
+## Output Format
+If not specified by user, create both:
+- `output/[filename]_分析レポート.docx` - Report in Word format
+- `output/[filename]_分析データ.xlsx` - Excel with detailed data
+
+## Usage
 「data/sales.csvを分析してレポートを作成して」
 「顧客データを分析して報告書にまとめて」

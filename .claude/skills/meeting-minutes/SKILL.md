@@ -1,12 +1,12 @@
 ---
 name: meeting-minutes
-description: 会議の議事録を作成。会議メモから議事録を作成するときに使用
+description: Create meeting minutes from notes. Use when creating meeting minutes from meeting memos
 user-invocable: true
 ---
 
-# 議事録作成
+# Meeting Minutes
 
-以下の形式で議事録を作成してください：
+Create meeting minutes in the following format:
 
 ## テンプレート
 - 日時：

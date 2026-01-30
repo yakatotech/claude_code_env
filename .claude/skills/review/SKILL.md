@@ -1,21 +1,21 @@
 ---
 name: review
-description: 文書をレビューして改善点を提案。報告書、メール、資料のチェック時に使用
+description: Review documents and suggest improvements. Use when checking reports, emails, and materials
 user-invocable: true
 ---
 
-# ドキュメントレビュー
+# Document Review
 
-文書をレビューして以下の観点からフィードバックを提供：
+Review the document and provide feedback from the following perspectives:
 
-## チェック項目
-1. **構成**: 論理的な流れ、セクション構成
-2. **明確性**: わかりやすさ、曖昧な表現
-3. **完全性**: 抜け漏れ、必要な情報
-4. **トーン**: 適切な敬語、読み手への配慮
-5. **誤字脱字**: 基本的な文章ミス
+## Check Items
+1. **Structure**: Logical flow, section organization
+2. **Clarity**: Readability, ambiguous expressions
+3. **Completeness**: Missing information, required content
+4. **Tone**: Appropriate honorifics, consideration for readers
+5. **Typos**: Basic writing errors
 
-## 出力形式
+## Output Format
 - 良い点
 - 改善提案（優先度順）
 - 修正例（必要に応じて）

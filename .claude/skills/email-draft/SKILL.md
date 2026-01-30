@@ -1,17 +1,17 @@
 ---
 name: email-draft
-description: ビジネスメールの下書きを作成。メール作成を依頼されたときに使用
+description: Create business email drafts. Use when asked to draft emails
 user-invocable: true
 ---
 
-# メール下書き作成
+# Email Draft
 
-## ガイドライン
-- 敬語を適切に使用
-- 簡潔で明確な文章
-- 件名は内容を端的に表現
+## Guidelines
+- Use appropriate honorifics (keigo)
+- Write concise and clear sentences
+- Subject line should summarize the content
 
-## 出力形式
+## Output Format
 件名：[件名]
 
 [本文]

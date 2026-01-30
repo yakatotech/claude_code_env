@@ -1,24 +1,24 @@
 ---
 name: data-analysis
-description: CSV/Excelデータの集計・分析を行う。データ分析、集計、グラフ作成時に使用
+description: Analyze CSV/Excel data. Use for data analysis, aggregation, and chart creation
 user-invocable: true
 ---
 
-# データ分析
+# Data Analysis
 
-## 対応形式
+## Supported Formats
 - CSV, Excel (.xlsx), JSON
 
-## 分析内容
-1. **基本統計**: 合計、平均、最大、最小、件数
-2. **集計**: グループ別集計、クロス集計
-3. **可視化**: 表形式での整理、傾向分析
+## Analysis Contents
+1. **Basic Statistics**: Sum, average, max, min, count
+2. **Aggregation**: Group-by, cross-tabulation
+3. **Visualization**: Table formatting, trend analysis
 
-## 出力
-- 分析結果のサマリー
-- 必要に応じてExcel/CSVファイルで出力
-- グラフが必要な場合はExcelで作成
+## Output
+- Summary of analysis results
+- Export to Excel/CSV as needed
+- Create charts in Excel if required
 
-## 使い方例
+## Usage Examples
 「sales.csvを月別に集計して」
 「顧客データを地域別に分析して」

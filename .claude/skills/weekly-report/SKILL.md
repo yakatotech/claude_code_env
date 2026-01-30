@@ -1,12 +1,14 @@
 ---
 name: weekly-report
-description: 週次報告書を作成。週報や週次レポートの作成時に使用
+description: Create weekly reports. Use for weekly reports and weekly progress updates
 user-invocable: true
 ---
 
-# 週報作成
+# Weekly Report
 
-## テンプレート構成
+Create a weekly report using the following template structure:
+
+## Template Structure
 ### 今週の実績
 - 完了したタスク
 - 進行中のタスク
