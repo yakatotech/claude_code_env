@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sensitive files
+.env
+*.credentials
+
+# Local settings
+.claude/settings.local.json
+.claude/work_log.txt

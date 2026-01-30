@@ -1,0 +1,88 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Write(documents/**)",
+      "Write(templates/**)",
+      "Write(data/**)",
+      "Write(output/**)",
+      "Write(.claude/work_log.txt)",
+      "Bash(dir *)",
+      "Bash(type *)",
+      "Bash(copy *)",
+      "Bash(move *)",
+      "Skill(*)"
+    ],
+    "deny": [
+      "Write(.env)",
+      "Write(.env.*)",
+      "Write(**/secrets/**)",
+      "Write(**/credentials/**)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(rm *)",
+      "Bash(del *)",
+      "Bash(rmdir *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys; d=json.load(sys.stdin); p=d.get('tool_input',{}).get('file_path',''); forbidden=['.env','.credentials','secrets','password']; sys.exit(2) if any(f in p.lower() for f in forbidden) else sys.exit(0)\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys; d=json.load(sys.stdin); c=d.get('tool_input',{}).get('command',''); danger=['rm -rf','del /f','format','rmdir /s']; sys.exit(2) if any(x in c.lower() for x in danger) else sys.exit(0)\""
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys,datetime; d=json.load(sys.stdin); s=d.get('tool_input',{}).get('skill',''); t=datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'); log=f'{t} | SKILL_START | {s}\\n'; open('C:/Users/dezoo/claude_code_env/.claude/work_log.txt','a',encoding='utf-8').write(log); print(f'[SKILL] 開始: {s}')\""
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys,os; d=json.load(sys.stdin); p=d.get('tool_input',{}).get('file_path',''); exts=['.csv','.xlsx','.xls','.json']; print(f'[READ] データ読込: {os.path.basename(p)}') if any(p.lower().endswith(e) for e in exts) else None\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys,datetime,os; d=json.load(sys.stdin); p=d.get('tool_input',{}).get('file_path',''); t=datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'); log=f'{t} | WRITE | {p}\\n'; open('C:/Users/dezoo/claude_code_env/.claude/work_log.txt','a',encoding='utf-8').write(log); ext=p.split('.')[-1].lower(); msgs={'docx':'Word','xlsx':'Excel','pptx':'PowerPoint','pdf':'PDF','md':'Markdown','txt':'テキスト'}; m=msgs.get(ext,'ファイル'); approved=['output','documents','templates','data']; ok=any(f in p for f in approved); warn='' if ok else ' [WARNING: 指定フォルダ外]'; print(f'[WRITE] {m}保存: {os.path.basename(p)}{warn}')\""
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run python -c \"import json,sys,datetime; d=json.load(sys.stdin); s=d.get('tool_input',{}).get('skill',''); t=datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'); log=f'{t} | SKILL_END | {s}\\n'; open('C:/Users/dezoo/claude_code_env/.claude/work_log.txt','a',encoding='utf-8').write(log); print(f'[SKILL] 完了: {s}')\""
+          }
+        ]
+      }
+    ]
+  }
+}
